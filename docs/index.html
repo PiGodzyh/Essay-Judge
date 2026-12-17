@@ -41,6 +41,14 @@
   .row--ok .stat { color: var(--ok); }
   .row--fail .stat { color: var(--fail); }
   .foot { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  .api { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .api-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .api-title { font-size: 14px; }
+  .api-out {
+    margin: 10px 0 0; padding: 12px; background: #0d131b; border: 1px solid var(--line);
+    border-radius: 8px; font-size: 12px; color: var(--muted); white-space: pre-wrap;
+    word-break: break-all; min-height: 42px;
+  }
 </style>
 </head>
 <body>
@@ -55,6 +63,13 @@
     </header>
     <ul id="list" class="list"></ul>
     <footer id="foot" class="foot"></footer>
+    <section class="api">
+      <div class="api-head">
+        <span class="api-title">后端接口</span>
+        <button id="ping" class="btn" type="button">调用接口</button>
+      </div>
+      <pre id="ping-out" class="api-out">尚未调用</pre>
+    </section>
   </div>
 </main>
 <script>
@@ -176,6 +191,36 @@
 
   btn.addEventListener('click', run);
   run();
+
+  var pingBtn = document.getElementById('ping');
+  var pingOut = document.getElementById('ping-out');
+  var apiUrl = 'https://pzzpkbqrpnbzgmikwkhe.supabase.co/functions/v1/ping';
+
+  pingBtn.addEventListener('click', function () {
+    pingBtn.disabled = true;
+    pingOut.textContent = '请求中…';
+    var started = performance.now();
+
+    fetch(apiUrl, { cache: 'no-store' })
+      .then(function (res) {
+        return res.text().then(function (text) {
+          var ms = Math.round(performance.now() - started);
+          var body;
+          try {
+            body = JSON.stringify(JSON.parse(text), null, 2);
+          } catch (e) {
+            body = text;
+          }
+          pingOut.textContent = 'HTTP ' + res.status + ' · ' + ms + ' ms\n' + body;
+        });
+      })
+      .catch(function (err) {
+        pingOut.textContent = '请求失败：' + (err && err.message ? err.message : String(err));
+      })
+      .then(function () {
+        pingBtn.disabled = false;
+      });
+  });
 })();
 </script>
 </body>

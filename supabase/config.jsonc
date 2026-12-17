@@ -453,6 +453,9 @@
     "web": {
       // 测试页需要匿名访问，关闭平台层的 JWT 校验
       "verify_jwt": false
+    },
+    "ping": {
+      "verify_jwt": false
     }
   },
 
