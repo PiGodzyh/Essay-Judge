@@ -1,32 +1,53 @@
 # Essay-Judge
 
-作文评测项目。当前只包含一个网络连通性测试页，用于确认国内网络能否访问 Supabase。
+作文评测项目：前端静态页 + Supabase 后端（Postgres / Auth / Storage / Edge Functions）。
 
-## 本地运行
+## 当前状态
+
+- 已有：网络连通性测试页、`ping` 健康检查接口
+- 待开发：作文评分业务（数据表、评分函数、正式前端页面）
+
+## 目录结构
+
+```
+app/                     Next.js 页面（本机开发用，线上暂未使用）
+docs/index.html          线上测试页，GitHub Pages 直接发布，无需构建
+supabase/
+  config.jsonc           本地/部署配置，函数 verify_jwt 等
+  functions/ping/        健康检查接口，返回 JSON
+  functions/web/         早期尝试（返回纯文本），可忽略
+  migrations/            数据库迁移，push 后自动执行
+```
+
+## 快速开始
+
+需要 Node 18.18+（建议 20/22），Windows 上用 `npm.cmd` 可以绕过 PowerShell 执行策略限制。
 
 ```bash
+git clone git@github.com:PiGodzyh/Essay-Judge.git
+cd Essay-Judge
 npm install
 npm run dev
 ```
 
-打开 http://localhost:3000 ，页面会自动探测百度、GitHub、Supabase 域名。
+打开 http://localhost:3000 。
 
-想直接测试自己的 Supabase 项目，在 `.env.local` 中设置：
+如果只改线上测试页，直接编辑 `docs/index.html` 即可，不需要构建。
 
-```
-NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
-```
+## 环境
 
-## 公网访问
+| 环境 | Supabase 项目 | 分支 | 页面 |
+|---|---|---|---|
+| 测试 | `pzzpkbqrpnbzgmikwkhe` | `main` | https://pigodzyh.github.io/Essay-Judge/?env=dev |
+| 生产 | `ioyjacdqsrzflcmhxvhu` | `release` | https://pigodzyh.github.io/Essay-Judge/ |
 
-`docs/index.html` 是同一页面的纯静态版本，用于 GitHub Pages：
+页面默认连接生产环境，加 `?env=dev` 切换到测试环境。
 
-1. 仓库 Settings → Pages
-2. Source 选 **Deploy from a branch**
-3. Branch 选 `main`，目录选 `/docs`，保存
+## 发布流程
 
-地址为 `https://<你的GitHub用户名>.github.io/Essay-Judge/`。
+1. 开发提交到 `main`，测试环境自动部署
+2. 在测试环境验证
+3. 开 PR：`main` → `release`
+4. 合并后生产环境自动部署
 
-## 部署流程
-
-开发在 `main`，验证通过后合并到 `release`，详细说明见 [DEPLOYMENT.md](./DEPLOYMENT.md)。
+详细说明见 [DEPLOYMENT.md](./DEPLOYMENT.md)，开发规范见 [CONTRIBUTING.md](./CONTRIBUTING.md)。

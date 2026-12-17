@@ -67,3 +67,57 @@ push 到对应分支后，集成会自动执行：
 - 每个 Supabase 项目的 Secrets 独立配置，测试和生产的模型 API key 分开
 - 不要在任何分支提交 `service_role` key、数据库密码、模型 key
 - 前端只能使用 `anon` / publishable key
+
+## 分支保护
+
+`release` 分支已开启以下规则：
+
+- Require a pull request before merging：禁止直接 push
+- Block force pushes：禁止强推
+- Restrict deletions：禁止删除分支
+- Required approvals：0（可自行合并自己的 PR，需要时改为 1）
+
+注意：不要勾选 **Restrict updates**，否则连 PR 合并都会被拦；Bypass list 保持为空，规则才对所有人生效。
+
+开启保护后，`git push origin main:release` 会被拒绝，必须走 PR。
+
+## 合并与发布
+
+网页操作：
+
+1. 打开 https://github.com/PiGodzyh/Essay-Judge/compare/release...main
+2. 确认 base 是 `release`、compare 是 `main`
+3. Create pull request → Merge pull request
+
+命令行（仅在未开启保护时可用）：
+
+```bash
+git push origin main:release
+```
+
+合并后 Supabase 自动部署，通常 1–2 分钟完成。
+
+## 部署验证
+
+接口：
+
+```
+测试：https://pzzpkbqrpnbzgmikwkhe.supabase.co/functions/v1/ping
+生产：https://ioyjacdqsrzflcmhxvhu.supabase.co/functions/v1/ping
+```
+
+页面：
+
+```
+测试：https://pigodzyh.github.io/Essay-Judge/?env=dev
+生产：https://pigodzyh.github.io/Essay-Judge/
+```
+
+部署失败时查看：GitHub commit 旁的检查状态、Supabase Dashboard → Edge Functions / Logs。
+
+## 数据库密码
+
+- 协作开发不需要数据库密码，迁移由 GitHub 集成在云端执行
+- `supabase link` 提示密码时可以直接回车跳过
+- 确实需要直连时，创建独立数据库角色并单独发密码，不要共享项目根密码
+- 密码只放在密码管理器中，不要写入仓库、文档或聊天记录
