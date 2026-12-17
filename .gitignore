@@ -8,4 +8,11 @@ Thumbs.db
 
 # 本地环境与日志
 .env
+.env.local
 *.log
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
