@@ -16,3 +16,13 @@ npm run dev
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
 ```
+
+## 公网访问
+
+`docs/index.html` 是同一页面的纯静态版本，用于 GitHub Pages：
+
+1. 仓库 Settings → Pages
+2. Source 选 **Deploy from a branch**
+3. Branch 选 `main`，目录选 `/docs`，保存
+
+地址为 `https://<你的GitHub用户名>.github.io/Essay-Judge/`。
