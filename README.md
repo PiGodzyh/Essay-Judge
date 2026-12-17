@@ -26,3 +26,7 @@ NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
 3. Branch 选 `main`，目录选 `/docs`，保存
 
 地址为 `https://<你的GitHub用户名>.github.io/Essay-Judge/`。
+
+## 部署流程
+
+开发在 `main`，验证通过后合并到 `release`，详细说明见 [DEPLOYMENT.md](./DEPLOYMENT.md)。
