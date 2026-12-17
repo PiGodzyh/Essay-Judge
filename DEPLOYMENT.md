@@ -1,5 +1,12 @@
 # 部署与环境
 
+## 环境对照
+
+| 环境 | Supabase 项目 | 分支 |
+|---|---|---|
+| 测试 | `pzzpkbqrpnbzgmikwkhe` | `main` |
+| 生产 | `ioyjacdqsrzflcmhxvhu` | `release` |
+
 ## 分支模型
 
 | 分支 | 用途 | 对应 Supabase 项目 |

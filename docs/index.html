@@ -22,6 +22,13 @@
   .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
   h1 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
   .sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 480px; }
+  .env { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 12px; }
+  .badge {
+    padding: 2px 8px; border-radius: 999px; background: #1a2432;
+    border: 1px solid var(--line); color: var(--text);
+  }
+  .switch { color: #7dd3fc; text-decoration: none; }
+  .switch:hover { text-decoration: underline; }
   .btn {
     flex: none; border: 1px solid var(--line); background: #1a2432; color: var(--text);
     border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer;
@@ -58,6 +65,10 @@
       <div>
         <h1>网络连通性测试</h1>
         <p class="sub">页面托管在 GitHub Pages，后端在 Supabase。每一项都是在你当前的网络里发起的请求。</p>
+        <p class="env">
+          <span id="env-badge" class="badge">生产环境</span>
+          <a id="env-switch" class="switch" href="?env=dev">切到测试环境</a>
+        </p>
       </div>
       <button id="rerun" class="btn" type="button">重新测试</button>
     </header>
@@ -74,12 +85,31 @@
 </main>
 <script>
 (function () {
+  var params = new URLSearchParams(location.search);
+  var env = params.get('env') === 'dev' ? 'dev' : 'prod';
+  var ENV = {
+    prod: { label: '生产环境', ref: 'ioyjacdqsrzflcmhxvhu' },
+    dev: { label: '测试环境', ref: 'pzzpkbqrpnbzgmikwkhe' }
+  };
+  var current = ENV[env];
+  var apiUrl = 'https://' + current.ref + '.supabase.co/functions/v1/ping';
+
+  document.getElementById('env-badge').textContent = current.label;
+  var envSwitch = document.getElementById('env-switch');
+  if (env === 'dev') {
+    envSwitch.textContent = '切到生产环境';
+    envSwitch.href = '?';
+  } else {
+    envSwitch.textContent = '切到测试环境';
+    envSwitch.href = '?env=dev';
+  }
+
   var targets = [
     { name: '百度', url: 'https://www.baidu.com', note: '国内网络基线' },
     { name: 'GitHub', url: 'https://github.com' },
     { name: 'Supabase 官网', url: 'https://supabase.com' },
     { name: 'Supabase 管理 API', url: 'https://api.supabase.com', note: '仅开发/CLI 使用，应用不需要' },
-    { name: 'Supabase 项目', url: 'https://pzzpkbqrpnbzgmikwkhe.supabase.co/functions/v1/ping', note: '应用真正访问的数据面' },
+    { name: 'Supabase 项目', url: apiUrl, note: current.label + ' · 可达仅代表域名连通' },
     { name: '本页所在域名', url: location.origin, note: 'GitHub Pages 托管' }
   ];
 
@@ -195,7 +225,7 @@
 
   var pingBtn = document.getElementById('ping');
   var pingOut = document.getElementById('ping-out');
-  var apiUrl = 'https://pzzpkbqrpnbzgmikwkhe.supabase.co/functions/v1/ping';
+  pingOut.textContent = apiUrl + '\n尚未调用';
 
   pingBtn.addEventListener('click', function () {
     pingBtn.disabled = true;
