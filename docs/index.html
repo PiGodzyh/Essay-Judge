@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Essay-Judge 缃戠粶杩為€氭€ф祴璇?/title>
+<title>Essay-Judge 网络连通性测试</title>
 <style>
   :root {
     --bg: #0b0f14; --card: #121821; --line: #23303f; --text: #e8edf3;
@@ -48,10 +48,10 @@
   <div class="card">
     <header class="head">
       <div>
-        <h1>缃戠粶杩為€氭€ф祴璇?/h1>
-        <p class="sub">杩欎釜椤甸潰鐢?Supabase Edge Function 鎻愪緵銆傞〉闈笂姣忎竴椤归兘鏄湪浣犲綋鍓嶇殑缃戠粶閲屽彂璧风殑璇锋眰銆?/p>
+        <h1>网络连通性测试</h1>
+        <p class="sub">这个页面由 Supabase Edge Function 提供。页面上每一项都是在你当前的网络里发起的请求。</p>
       </div>
-      <button id="rerun" class="btn" type="button">閲嶆柊娴嬭瘯</button>
+      <button id="rerun" class="btn" type="button">重新测试</button>
     </header>
     <ul id="list" class="list"></ul>
     <footer id="foot" class="foot"></footer>
@@ -60,11 +60,11 @@
 <script>
 (function () {
   var targets = [
-    { name: '鐧惧害', url: 'https://www.baidu.com', note: '鍥藉唴缃戠粶鍩虹嚎' },
+    { name: '百度', url: 'https://www.baidu.com', note: '国内网络基线' },
     { name: 'GitHub', url: 'https://github.com' },
-    { name: 'Supabase 瀹樼綉', url: 'https://supabase.com' },
+    { name: 'Supabase 官网', url: 'https://supabase.com' },
     { name: 'Supabase API', url: 'https://api.supabase.com' },
-    { name: '鏈〉鎵€鍦ㄥ煙鍚?, url: location.origin, note: 'Edge Function 缃戝叧' }
+    { name: '本页所在域名', url: location.origin, note: 'Edge Function 网关' }
   ];
 
   var list = document.getElementById('list');
@@ -88,7 +88,7 @@
           resolve({
             status: 'fail',
             ms: Math.round(performance.now() - started),
-            error: controller.signal.aborted ? '瓒呮椂锛? 绉掞級' : '鏃犳硶杩炴帴'
+            error: controller.signal.aborted ? '超时（8 秒）' : '无法连接'
           });
         });
     });
@@ -136,11 +136,11 @@
       var stat = document.createElement('span');
       stat.className = 'stat';
       if (result.status === 'pending') {
-        stat.textContent = '妫€娴嬩腑';
+        stat.textContent = '检测中';
       } else if (result.status === 'ok') {
-        stat.textContent = '鍙揪 ' + result.ms + ' ms';
+        stat.textContent = '可达 ' + result.ms + ' ms';
       } else {
-        stat.textContent = '涓嶅彲杈?路 ' + result.error;
+        stat.textContent = '不可达 · ' + result.error;
       }
 
       row.appendChild(dot);
@@ -150,8 +150,8 @@
     });
 
     foot.textContent = done < targets.length
-      ? '宸插畬鎴?' + done + '/' + targets.length
-      : '瀹屾垚锛? + ok + '/' + targets.length + ' 涓洰鏍囧彲杈?;
+      ? '已完成 ' + done + '/' + targets.length
+      : '完成：' + ok + '/' + targets.length + ' 个目标可达';
   }
 
   function run() {
