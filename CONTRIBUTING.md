@@ -26,6 +26,7 @@ PR 地址：https://github.com/PiGodzyh/Essay-Judge/compare/release...main
 
 - 函数放在 `supabase/functions/<name>/index.ts`，并在 `supabase/config.jsonc` 配置 `verify_jwt`
 - 数据库变更放在 `supabase/migrations/YYYYMMDDHHMMSS_描述.sql`
+- 新表建好后要显式授权，例如 `grant select, insert on public.<表> to service_role;`
 - push 后由 Supabase 云端自动执行，不需要数据库密码，也不需要本地跑 Supabase
 - 已经合并过的迁移不要修改，新增迁移来修正
 
