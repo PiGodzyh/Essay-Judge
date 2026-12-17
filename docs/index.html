@@ -57,7 +57,7 @@
     <header class="head">
       <div>
         <h1>网络连通性测试</h1>
-        <p class="sub">这个页面由 Supabase Edge Function 提供。页面上每一项都是在你当前的网络里发起的请求。</p>
+        <p class="sub">页面托管在 GitHub Pages，后端在 Supabase。每一项都是在你当前的网络里发起的请求。</p>
       </div>
       <button id="rerun" class="btn" type="button">重新测试</button>
     </header>
@@ -78,8 +78,9 @@
     { name: '百度', url: 'https://www.baidu.com', note: '国内网络基线' },
     { name: 'GitHub', url: 'https://github.com' },
     { name: 'Supabase 官网', url: 'https://supabase.com' },
-    { name: 'Supabase API', url: 'https://api.supabase.com' },
-    { name: '本页所在域名', url: location.origin, note: 'Edge Function 网关' }
+    { name: 'Supabase 管理 API', url: 'https://api.supabase.com', note: '仅开发/CLI 使用，应用不需要' },
+    { name: 'Supabase 项目', url: 'https://pzzpkbqrpnbzgmikwkhe.supabase.co/functions/v1/ping', note: '应用真正访问的数据面' },
+    { name: '本页所在域名', url: location.origin, note: 'GitHub Pages 托管' }
   ];
 
   var list = document.getElementById('list');
