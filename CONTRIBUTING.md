@@ -29,6 +29,16 @@ PR 地址：https://github.com/PiGodzyh/Essay-Judge/compare/release...main
 - push 后由 Supabase 云端自动执行，不需要数据库密码，也不需要本地跑 Supabase
 - 已经合并过的迁移不要修改，新增迁移来修正
 
+## 数据库交互示例
+
+以 `notes` 表为例（迁移见 `supabase/migrations/20261217153000_create_notes.sql`）：
+
+- `GET /functions/v1/notes`：返回最近 20 条
+- `POST /functions/v1/notes`：body `{"content":"..."}`，插入一条
+- 页面底部「数据库示例」可以直接输入和保存
+
+函数里用 Supabase 自动注入的 `SUPABASE_URL` 和 `SUPABASE_SERVICE_ROLE_KEY` 访问 PostgREST。service key 只存在于函数运行环境，前端不会接触。
+
 ## 安全
 
 - 不要提交 `service_role` key、数据库密码、模型 API key

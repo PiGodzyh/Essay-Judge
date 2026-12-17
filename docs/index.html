@@ -56,6 +56,12 @@
     border-radius: 8px; font-size: 12px; color: var(--muted); white-space: pre-wrap;
     word-break: break-all; min-height: 42px;
   }
+  .note-form { display: flex; gap: 8px; margin-top: 10px; }
+  .input {
+    flex: 1; min-width: 0; background: #0d131b; border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; color: var(--text); font-size: 13px;
+  }
+  .input:focus { outline: none; border-color: #3b4b5f; }
 </style>
 </head>
 <body>
@@ -80,6 +86,16 @@
         <button id="ping" class="btn" type="button">调用接口</button>
       </div>
       <pre id="ping-out" class="api-out">尚未调用</pre>
+    </section>
+    <section class="api">
+      <div class="api-head">
+        <span class="api-title">数据库示例 · notes 表</span>
+      </div>
+      <div class="note-form">
+        <input id="note-input" class="input" maxlength="500" placeholder="写一条，保存到 Supabase" />
+        <button id="note-save" class="btn" type="button">保存</button>
+      </div>
+      <pre id="note-out" class="api-out">加载中…</pre>
     </section>
   </div>
 </main>
@@ -252,6 +268,51 @@
         pingBtn.disabled = false;
       });
   });
+
+  var noteInput = document.getElementById('note-input');
+  var noteSave = document.getElementById('note-save');
+  var noteOut = document.getElementById('note-out');
+  var notesUrl = 'https://' + current.ref + '.supabase.co/functions/v1/notes';
+
+  function showNotes(data) {
+    if (!Array.isArray(data) || data.length === 0) {
+      noteOut.textContent = '暂无数据';
+      return;
+    }
+    noteOut.textContent = data.map(function (item) {
+      return item.created_at.replace('T', ' ').slice(0, 19) + '  ' + item.content;
+    }).join('\n');
+  }
+
+  function loadNotes() {
+    fetch(notesUrl, { cache: 'no-store' })
+      .then(function (res) { return res.json(); })
+      .then(showNotes)
+      .catch(function () { noteOut.textContent = '读取失败'; });
+  }
+
+  noteSave.addEventListener('click', function () {
+    var content = noteInput.value.trim();
+    if (!content) {
+      noteInput.focus();
+      return;
+    }
+    noteSave.disabled = true;
+    fetch(notesUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: content })
+    })
+      .then(function (res) { return res.json(); })
+      .then(function () {
+        noteInput.value = '';
+        loadNotes();
+      })
+      .catch(function () { noteOut.textContent = '保存失败'; })
+      .then(function () { noteSave.disabled = false; });
+  });
+
+  loadNotes();
 })();
 </script>
 </body>

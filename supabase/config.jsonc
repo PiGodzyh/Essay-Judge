@@ -456,6 +456,9 @@
     },
     "ping": {
       "verify_jwt": false
+    },
+    "notes": {
+      "verify_jwt": false
     }
   },
 
